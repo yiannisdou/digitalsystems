@@ -193,8 +193,8 @@
 
   /* ---------- σχεδίαση ---------- */
   var BXL = 300, BXR = 470;
-  var LY = {A:60, B:95, C:130, D:165, LOAD:220, CLR:260, UP:318, DOWN:362};
-  var RY = {QA:60, QB:95, QC:130, QD:165, CO:318, BO:362};
+  var LY = {D:60, C:95, B:130, A:165, LOAD:220, CLR:260, UP:318, DOWN:362};      // από πάνω: D C B A
+  var RY = {QD:60, QC:95, QB:130, QA:165, CO:318, BO:362};                      // από πάνω: QD QC QB QA
   var PIN = {A:15, B:1, C:10, D:9, LOAD:11, CLR:14, UP:5, DOWN:4, QA:3, QB:2, QC:6, QD:7, CO:12, BO:13};
   function W(pts, v){ return '<polyline class="wire ' + (v ? 'w1' : 'w0') + '" points="' + pts + '"/>'; }
   function T(x, y, s, size, cls, anchor){ return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" class="' + (cls || 't') + '" text-anchor="' + (anchor || 'middle') + '">' + s + '</text>'; }
@@ -234,7 +234,7 @@
       s += W('248,' + LY[k] + ' ' + (BXL - 18) + ',' + LY[k], d[k]) + toggle(230, LY[k], d[k], 'd' + k, 'Είσοδος δεδομένων ' + k);
       s += T(200, LY[k] + 5, k, 15, 't', 'end');
     });
-    s += '<path class="ink" style="stroke-width:1.5" d="M182,' + (LY.A - 10) + ' h-6 v' + (LY.D - LY.A + 20) + ' h6"/>';
+    s += '<path class="ink" style="stroke-width:1.5" d="M182,' + (LY.D - 10) + ' h-6 v' + (LY.A - LY.D + 20) + ' h6"/>';
     s += T(168, 108, 'είσοδοι', 12, 'tm', 'end') + T(168, 123, 'δεδομένων', 12, 'tm', 'end') + T(168, 140, '(A = LSB)', 11, 'tm', 'end');
     /* LOAD και CLR */
     s += W('248,' + LY.LOAD + ' ' + (BXL - 18) + ',' + LY.LOAD, load) + toggle(230, LY.LOAD, load, 'load', 'LOAD αρνημένο');
